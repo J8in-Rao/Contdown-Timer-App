@@ -1,0 +1,288 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.main-container {
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.add-timer-controls {
+    margin-bottom: 20px;
+}
+
+#toggle-form-btn {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: background-color 0.3s;
+}
+
+#toggle-form-btn:hover {
+    background-color: #218838;
+}
+
+.add-timer-wrapper {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+    max-height: 500px; /* Adjust as needed */
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+}
+
+.add-timer-wrapper.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.input-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+.tab-link {
+    padding: 10px 20px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 1em;
+    color: #666;
+    position: relative;
+    bottom: -1px;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-link.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px 0;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+#targetDate {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.duration-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.duration-inputs input {
+    width: 80px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    text-align: center;
+}
+
+#timerName {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    margin-top: 20px;
+}
+
+#addTimerButton {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+#addTimerButton:hover {
+    background-color: #0056b3;
+}
+
+
+.timers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timer-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.timer-container.new {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.timer-container.finished {
+    animation: finished 1s ease-in-out infinite;
+}
+
+.timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.timer-header h2 {
+    margin: 0;
+    color: #333;
+}
+
+.timer-controls button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9em;
+    margin-left: 5px;
+}
+
+.edit-btn {
+    background-color: #6c757d;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+.edit-form {
+    display: none;
+    margin-top: 15px;
+}
+
+.timer-container.editing .edit-form {
+    display: block;
+}
+
+.timer-container.editing .countdown-display,
+.timer-container.editing .timer-header {
+    display: none;
+}
+
+.edit-form input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.edit-form button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    margin-right: 5px;
+}
+
+.save-edit-btn {
+    background-color: #28a745;
+}
+
+.cancel-edit-btn {
+    background-color: #6c757d;
+}
+
+
+@keyframes finished {
+    0% { transform: scale(1); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+    50% { transform: scale(1.02); box-shadow: 0 10px 35px rgba(40, 167, 69, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.countdown-display div {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 70px;
+}
+
+.countdown-display span {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+    animation: tick 1s infinite;
+    animation-play-state: paused;
+}
+
+.countdown-display p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.message {
+    font-size: 1.2em;
+    color: #28a745;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tick {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

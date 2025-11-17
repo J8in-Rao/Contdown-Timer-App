@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Countdown Timer</h1>
+
+        <div class="add-timer-controls">
+            <button id="toggle-form-btn">Add New Countdown</button>
+        </div>
+
+        <div id="add-timer-wrapper" class="add-timer-wrapper collapsed">
+            <div class="input-tabs">
+                <button class="tab-link active" data-tab="by-duration">By Duration</button>
+                <button class="tab-link" data-tab="by-date">By Date & Time</button>
+            </div>
+
+            <div id="by-duration" class="tab-content active">
+                <div class="duration-inputs">
+                    <input type="number" id="days-input" placeholder="Days" min="0">
+                    <input type="number" id="hours-input" placeholder="Hours" min="0" max="23">
+                    <input type="number" id="minutes-input" placeholder="Minutes" min="0" max="59">
+                    <input type="number" id="seconds-input" placeholder="Seconds" min="0" max="59">
+                </div>
+            </div>
+
+            <div id="by-date" class="tab-content">
+                <input type="datetime-local" id="targetDate">
+            </div>
+            
+            <input type="text" id="timerName" placeholder="Countdown Name">
+            <button id="addTimerButton">Add Countdown</button>
+        </div>
+
+        <div id="timersContainer" class="timers-container">
+            <!-- Timers will be added here -->
+        </div>
+    </div>
+    <audio id="alarmSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
